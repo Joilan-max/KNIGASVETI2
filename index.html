@@ -1,0 +1,291 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Опасная Светлана: Хроники Поражения</title>
+  
+  <script src="https://cdn.tailwindcss.com"></script>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=PT+Serif:ital,wght@0,200;0,700;1,400;1,700&display=swap" rel="stylesheet">
+  
+  <style>
+    body { margin: 0; background-color: #030303; color: white; overflow: hidden; font-family: 'PT Serif', serif; }
+    .paper-texture {
+      background-color: #f5f0e1;
+      background-image: url("https://www.transparenttextures.com/patterns/natural-paper.png");
+    }
+  </style>
+
+  <script src="https://unpkg.com/react@18/umd/react.production.min.js" crossorigin></script>
+  <script src="https://unpkg.com/react-dom@18/umd/react-dom.production.min.js" crossorigin></script>
+  <script src="https://unpkg.com/framer-motion@10.16.4/dist/framer-motion.js"></script>
+  <script src="https://unpkg.com/lucide@latest"></script>
+  <script src="https://unpkg.com/@babel/standalone/babel.min.js"></script>
+</head>
+<body>
+  <div id="root"></div>
+
+  <script type="text/babel">
+    const { useState, useEffect } = React;
+    const { motion, AnimatePresence } = window.Motion;
+
+    const PageIcon = ({ name, size = 100, className = "" }) => (
+      <i data-lucide={name} style={{ width: size, height: size }} className={className}></i>
+    );
+
+    const NavIcon = ({ name, size = 24 }) => (
+      <i data-lucide={name} style={{ width: size, height: size }}></i>
+    );
+
+    const App = () => {
+      const [page, setPage] = useState(0);
+      const [scale, setScale] = useState(1);
+
+      useEffect(() => { lucide.createIcons(); }, [page]);
+
+      useEffect(() => {
+        const handleResize = () => {
+          const bottomPanelHeight = 120;
+          const availableWidth = window.innerWidth * 0.96;
+          const availableHeight = window.innerHeight - bottomPanelHeight - 40;
+          const bookWidth = 2400;
+          const bookHeight = 1900; 
+          setScale(Math.min(availableWidth / bookWidth, availableHeight / bookHeight, 1));
+        };
+        handleResize();
+        window.addEventListener('resize', handleResize);
+        return () => window.removeEventListener('resize', handleResize);
+      }, []);
+
+      const chapters = [
+        // Разворот 1
+        {
+          left: {
+            title: "Человек — это звучит больно",
+            content: `Мороз грыз землю, как голодный пес кость. В Кислодрыщенске зима не приходит — она нападает. Светлана стояла на опушке, сжимая в одной руке обледеневшую банку «Балтики», а в другой — тяжелую, пахнущую старой кожей плетку.\n\nЕе взгляд прорезал метель. Николай, муж её, существо жалкое и азартное, опять «дэпнул» остатки пенсии в казик, надеясь на милость слепой фортуны. Но фортуна в этих краях давно сдохла.`,
+            section: "ПРОЛОГ", icon: <PageIcon name="skull" className="text-red-900 opacity-20" />
+          },
+          right: {
+            title: "Тоннели безумия",
+            content: `Зачем она копала? Земля, скованная льдом, поддавалась неохотно. Светлана рыла тоннели в лесу, пробивая ходы в самую преисподнюю сельской души. С каждым ударом лопаты она словно зарывала надежду.\n\nСнег ложился на ее плечи, но коньячный жар внутри не давал остыть. Николай скулил где-то в сугробе, шепча про «бонуски» и «заносы», а Света лишь крепче сжимала сталь лопаты.`,
+            section: "ТРУД", icon: <PageIcon name="mountain" className="text-red-900 opacity-20" />
+          }
+        },
+        // Разворот 2
+        {
+          left: {
+            title: "Двое в ночи",
+            content: `Никита и Ваня шли по следу, утопая в сугробах. Ваня поправлял платок, который на ветру развевался, как знамя поверженного полка. Они думали, что лес укроет их от гнева хозяйки.\n\n«Человек рожден для счастья, как птица для полета, — бормотал Ваня, — но в Кислодрыщенске птицы не летают, они падают камнем». Никита молчал, сжимая заточку, чувствуя, как лес наблюдает за ними тысячами ледяных глаз.`,
+            section: "ПУТЬ", icon: <PageIcon name="footprints" className="text-red-900 opacity-20" />
+          },
+          right: {
+            title: "Заложники тумана",
+            content: `Впереди, у старой сосны, сидели Тимур и Диманя. Диманя судорожно втягивал вейп, но вместо сладкого пара из легких вырывался лишь страх. Тимур прижимал к себе какую-то ржавую железку — последний трофей из своего мусорного рая.\n\nОни были связаны. Над ними уже зияли черные провалы в снегу — свежие могилы, которые Света приготовила с материнской заботливостью. «Дэпнем жизнь?» — прохрипел Николай из тени.`,
+            section: "ПЛЕН", icon: <PageIcon name="ghost" className="text-red-900 opacity-20" />
+          }
+        },
+        // Разворот 3
+        {
+          left: {
+            title: "Тень плетки",
+            content: `Вдруг свистнул воздух. Плетка Светланы разрезала морозную тишину, оставив кровавый след на снегу. Она вышла из тени, величественная и страшная, как сама судьба. «Куда же вы, соколики?» — пророкотал ее голос.\n\nВаня упал на колени, его бабское платье зацепилось за корягу. Никита дернулся, но взгляд Светы пригвоздил его к месту. В этом лесу не было богов, была только «Балтика» и воля женщины.`,
+            section: "ЯВЛЕНИЕ", icon: <PageIcon name="zap" className="text-red-900 opacity-20" />
+          },
+          right: {
+            title: "Мольба лудомана",
+            content: `«Светуля, еще косарь! Только косарь, чую, бонуска рядом!» — Николай полз на животе, цепляясь посиневшими пальцами за ее сапоги. В его воспаленных глазах крутились виртуальные слоты.\n\nОна не взглянула на него. Лишь пнула тяжелым сапогом так, что он покатился в сугроб. В Кислодрыщенске жалость считалась роскошью, на которую у них не было средств.`,
+            section: "ГРЕХ", icon: <PageIcon name="coins" className="text-red-900 opacity-20" />
+          }
+        },
+        // Разворот 4
+        {
+          left: {
+            title: "Ледяная сталь",
+            content: `Никита сжал заточку. Металл обжигал ладонь. Он думал о свободе, о теплом подвале клуба, где пахнет цементом и дешевым табаком. Но страх сковал его жилы тугим узлом.\n\n«Ты, Никитка, нож-то брось, — усмехнулась Света, делая большой глоток из банки. — Земля всех уравняет: и с пером, и с крестом. Яма для тебя уже по мерке выкопана».`,
+            section: "ОТЧАЯНИЕ", icon: <PageIcon name="swords" className="text-red-900 opacity-20" />
+          },
+          right: {
+            title: "Замерзший пар",
+            content: `Диманя закашлялся. Жидкость в вейпе замерзла, превратившись в ядовитый лед. Его губы посинели. Иллюзия сладкой жизни со вкусом клубники разбилась о суровую русскую зиму.\n\n«Паришь, сынок? — Света подошла ближе, поигрывая плеткой. — А жизнь твоя уже испарилась. Осталась только зола да свинцовые тучи над головой».`,
+            section: "ПУСТОТА", icon: <PageIcon name="wind" className="text-red-900 opacity-20" />
+          }
+        },
+        // Разворот 5
+        {
+          left: {
+            title: "Слезы на мусоре",
+            content: `Тимур плакал. Не от страха смерти, а от того, что его великая империя хлама осталась там, за горизонтом, беззащитная и ничья. Кто теперь будет охранять ржавые кастрюли? Кто спасет старые кеды?\n\n«Мое богатство...» — шептал он, роняя слезы в черный снег. Света лишь рассмеялась: смех ее был похож на хруст ломающихся костей.`,
+            section: "УТРАТА", icon: <PageIcon name="trash" className="text-red-900 opacity-20" />
+          },
+          right: {
+            title: "Философия дна",
+            content: `«Жизнь — это лужа, — философствовала Света, глядя в мутную даль тоннелей. — Одни в ней барахтаются, пытаясь выплыть, а другие пьют из неё. Я свою лужу выпила до дна».\n\nОна допила «Балтику» и швырнула банку в темноту леса. Звон жести раздался как погребальный колокол для пятерых заблудших душ.`,
+            section: "ИСТИНА", icon: <PageIcon name="droplet" className="text-red-900 opacity-20" />
+          }
+        },
+        // Разворот 6
+        {
+          left: {
+            title: "Роль актера",
+            content: `Ваня вдруг выпрямился. Платок сполз на плечи. Он решил сыграть свою последнюю, самую великую роль. Роль человека, который не боится. \n\n«Светлана! — крикнул он тонким голосом. — Ты не власть! Ты лишь тень нашей слабости!». Но голос его дрогнул, и ветер унес эти слова, превратив их в жалкий писк лесной мыши.`,
+            section: "БУНТ", icon: <PageIcon name="camera" className="text-red-900 opacity-20" />
+          },
+          right: {
+            title: "Удар судьбы",
+            content: `Плетка взвилась в воздух. Хлесткий удар обжег лицо Вани, оставив багровый рубец. Актер пал, не доиграв монолог. Искусство бессильно там, где правит грубая физическая сила.\n\n«Плохо играешь, Ивашка. Не верю», — холодно бросила она, поправляя воротник своей потертой куртки.`,
+            section: "РАСПЛАТА", icon: <PageIcon name="activity" className="text-red-900 opacity-20" />
+          }
+        },
+        // Разворот 7
+        {
+          left: {
+            title: "Сны о джекпоте",
+            content: `А Николай всё ползал. Его разум, изъеденный лудоманией, уже не различал реальности. Стволы сосен казались ему рядами игровых автоматов. В вое ветра он слышал звон высыпающихся монет.\n\n«Света! Фриспины! Света, крути!» — орал он в пустоту, пока мороз медленно, но верно останавливал его сердце.`,
+            section: "БОЛЕЗНЬ", icon: <PageIcon name="dices" className="text-red-900 opacity-20" />
+          },
+          right: {
+            title: "Тени в лесу",
+            content: `Темнота сгущалась. Тоннели, вырытые Светой, зияли, как разинутые пасти голодных чудовищ. Земля ждала свою дань. Лес молчаливо одобрял этот жестокий, но естественный отбор.\n\nСвета подошла к Тимуру и Димане. Нож скользнул по веревкам. «Вставайте. Пора обживать новые квартиры», — сказала она без тени усмешки.`,
+            section: "СУМЕРКИ", icon: <PageIcon name="moon" className="text-red-900 opacity-20" />
+          }
+        },
+        // Разворот 8
+        {
+          left: {
+            title: "Последний рывок",
+            content: `Никита сделал то, что делал всегда — ударил исподтишка. Он прыгнул, целясь заточкой Свете в бедро. Но инстинкты женщины, воспитанной улицами Кислодрыщенска, были острее.\n\nУдар сапога в грудь отбросил Никиту на три метра. Он рухнул в снег, задыхаясь. Заточка выпала из ослабевших пальцев.`,
+            section: "ПОПЫТКА", icon: <PageIcon name="crosshairs" className="text-red-900 opacity-20" />
+          },
+          right: {
+            title: "Суд на снегу",
+            content: `«Слабый народ пошел, — вздохнула Света, поднимая заточку. — Даже убить нормально не можете. Всё как-то вполсилы, всё как-то криво. Потому и сгниете здесь, в безымянности».\n\nОна сломала лезвие о ствол сосны. Металл жалобно звякнул. Символ уличной власти Никиты был уничтожен.`,
+            section: "СЛАБОСТЬ", icon: <PageIcon name="shield-off" className="text-red-900 opacity-20" />
+          }
+        },
+        // Разворот 9
+        {
+          left: {
+            title: "Шаг во тьму",
+            content: `Диманя первым подошел к краю ямы. Внутри было черно и пусто. Как в его собственной душе. Он посмотрел на свой бесполезный вейп, потом на Светлану.\n\n«Там холодно?» — спросил он тихо. «Там никак, Диманя. Там просто никак», — ответила она.`,
+            section: "БЕЗДНА", icon: <PageIcon name="arrow-down" className="text-red-900 opacity-20" />
+          },
+          right: {
+            title: "Прощание с хламом",
+            content: `Тимур шагнул следом. Он бережно положил свою ржавую железку на край могилы. Это был его памятник, его крест, его наследие.\n\nОн не просил пощады. Человек, познавший истинную ценность мусора, понимает, что и сам он — лишь временный элемент в великом круговороте отбросов.`,
+            section: "СМИРЕНИЕ", icon: <PageIcon name="archive" className="text-red-900 opacity-20" />
+          }
+        },
+        // Разворот 10
+        {
+          left: {
+            title: "Холодное небо",
+            content: `Ваня лежал на снегу, глядя в черное небо. Ни одной звезды. Небеса отвернулись от Кислодрыщенска. Бог сюда не заглядывал, боясь испачкать светлые ризы в местной грязи.\n\n«Никита...» — прошептал Ваня. Но Никита лежал неподвижно, его глаза стекленели, отражая жестокий мир.`,
+            section: "ОДИНОЧЕСТВО", icon: <PageIcon name="cloud-snow" className="text-red-900 opacity-20" />
+          },
+          right: {
+            title: "Женщина с лопатой",
+            content: `Светлана взялась за лопату. Она не торопилась. В её движениях была размеренность крестьянки, убирающей урожай. Урожай человеческой глупости и слабости.\n\nСнег и мерзлая земля полетели вниз. Глухие удары комьев о тела Димани и Тимура звучали как барабанный бой.`,
+            section: "ТРУД", icon: <PageIcon name="shovel" className="text-red-900 opacity-20" />
+          }
+        },
+        // Развороты 11-19 (Ускорение падения)
+        { left: { title: "Стук земли", content: `С каждым броском лопаты Света чувствовала, как очищается лес. Она была санитаром этого проклятого места.`, section: "РИТУАЛ", icon: <PageIcon name="layers" className="text-red-900 opacity-20"/> }, right: { title: "Последний вздох", content: `Диманя закрыл глаза. Вейп выскользнул из рук. Тимур обнял колени. Земля укрыла их, словно тяжелое, но теплое одеяло.`, section: "ТИШИНА", icon: <PageIcon name="wind" className="text-red-900 opacity-20"/> } },
+        { left: { title: "Очередь Вани", content: `Света повернулась к актеру. «Твой выход, артист». Ваня встал, оправляя грязное платье. Идти было некуда.`, section: "ФИНАЛ", icon: <PageIcon name="user-x" className="text-red-900 opacity-20"/> }, right: { title: "Покорность", content: `Он шагнул в свою яму добровольно. В этом был его последний протест — не дать ей насладиться насилием.`, section: "ГОРДОСТЬ", icon: <PageIcon name="anchor" className="text-red-900 opacity-20"/> } },
+        { left: { title: "Сломанный клинок", content: `Никиту пришлось тащить. Он обмяк, как пустой мешок. Заточка осталась лежать на снегу, забытая всеми.`, section: "ТЯЖЕСТЬ", icon: <PageIcon name="box" className="text-red-900 opacity-20"/> }, right: { title: "Темная яма", content: `Света столкнула его вниз. Четыре ямы. Четыре судьбы, перечеркнутые одной женской рукой.`, section: "СУД", icon: <PageIcon name="gavel" className="text-red-900 opacity-20"/> } },
+        { left: { title: "Тихий плач", content: `Где-то вдалеке выл волк. Или это плакал Николай, которому так и не выпали его заветные фриспины.`, section: "ЗВУКИ", icon: <PageIcon name="music" className="text-red-900 opacity-20"/> }, right: { title: "Заморозки", content: `Температура падала. Мороз превращал кровь в лед. Света работала лопатой, не чувствуя усталости.`, section: "СТУЖА", icon: <PageIcon name="thermometer" className="text-red-900 opacity-20"/> } },
+        { left: { title: "Воспоминания", content: `Она вспомнила, как была молодой. Как мечтала уехать из села. Но Кислодрыщенск — это болото. Оно засасывает.`, section: "ПАМЯТЬ", icon: <PageIcon name="clock" className="text-red-900 opacity-20"/> }, right: { title: "Метаморфоза", content: `Теперь она сама стала этим болотом. Жестоким, холодным, беспощадным. Властью, которая не знает пощады.`, section: "СУЩНОСТЬ", icon: <PageIcon name="eye" className="text-red-900 opacity-20"/> } },
+        { left: { title: "Стертые лица", content: `Земля сровнялась. Лиц больше не было видно. Только четыре небольших холмика в глухом зимнем лесу.`, section: "ПОГРЕБЕНИЕ", icon: <PageIcon name="minus" className="text-red-900 opacity-20"/> }, right: { title: "Николай", content: `Света подошла к мужу. Он замерз насмерть, сжимая в руке телефон. На экране горела надпись: «Недостаточно средств».`, section: "ИТОГ", icon: <PageIcon name="smartphone" className="text-red-900 opacity-20"/> } },
+        { left: { title: "Пустая банка", content: `Она пнула пустую банку из-под Балтики. Жестянка покатилась по льду, издавая пустой, мертвый звук.`, section: "ТАРА", icon: <PageIcon name="circle" className="text-red-900 opacity-20"/> }, right: { title: "Взгляд в пустоту", content: `Света оперлась на лопату. Дыхание вырывалось облачками пара. Работа была сделана. Лес был чист.`, section: "ПОКОЙ", icon: <PageIcon name="check" className="text-red-900 opacity-20"/> } },
+        { left: { title: "Новая ночь", content: `Метель стихла. Наступила та самая звенящая тишина, которая бывает только после страшной трагедии.`, section: "ПРИРОДА", icon: <PageIcon name="cloud" className="text-red-900 opacity-20"/> }, right: { title: "Одиночество", content: `Она осталась одна. Абсолютно одна в этом мертвом мире. И это одиночество было ей по вкусу.`, section: "ОДНА", icon: <PageIcon name="user" className="text-red-900 opacity-20"/> } },
+        { left: { title: "Шаги домой", content: `Света развернулась и пошла в сторону села. Плетка волочилась по снегу, оставляя за собой тонкую, как шрам, полосу.`, section: "ВОЗВРАТ", icon: <PageIcon name="arrow-left" className="text-red-900 opacity-20"/> }, right: { title: "Без сожалений", content: `В ее груди не было ни жалости, ни тоски. Только глухая, тупая усталость от несовершенства человеческой породы.`, section: "КАМЕНЬ", icon: <PageIcon name="hexagon" className="text-red-900 opacity-20"/> } },
+        
+        // Разворот 20 (Предапокалипсис)
+        {
+          left: {
+            title: "Молчание изб",
+            content: `Кислодрыщенск встретил её темными окнами. Ни одной собаки не залаяло. Деревня знала, что хозяйка возвращается с жатвы, и в страхе затаила дыхание. \n\nЧеловек — это звучит гордо? Нет, человек здесь звучит как хруст ломающейся ветки под сапогом Светланы.`,
+            section: "ПРИГОВОР", icon: <PageIcon name="home" className="text-red-900 opacity-20" />
+          },
+          right: {
+            title: "Забытые имена",
+            content: `Никто не будет искать Ваню с его платьями. Никто не вспомнит о заточках Никиты. Мусор Тимура сгниет, а вейп Димани покроется льдом. История этих мест пишется не чернилами, а забытьем.\n\nЗавтра выпадет новый снег, и от тоннелей не останется и следа.`,
+            section: "ТЛЕН", icon: <PageIcon name="wind" className="text-red-900 opacity-20" />
+          }
+        },
+        // Разворот 21 (САМЫЙ ФИНАЛ)
+        {
+          left: {
+            title: "Эхо пустоты",
+            content: `Светлана зашла в избу, бросила плетку на стол и достала из холодильника новую, еще ледяную банку «Балтики». Щелкнул ключ. Этот звук был единственным доказательством того, что жизнь еще теплится.\n\nОна села у окна, глядя в бесконечную, пожирающую всё черноту леса.`,
+            section: "ЭПИЛОГ", icon: <PageIcon name="eye" className="text-red-900 opacity-20" />
+          },
+          right: {
+            title: "Абсолют",
+            content: `Николай в последний раз нажал на кнопку в телефоне, и экран погас навсегда. Света занесла плетку над лесом. Тимур выронил железяку, Диманя выронил вейп. Тоннели приняли своих жильцов.\n\nВ Кислодрыщенске наступила абсолютная тишина. Солнце не взошло. Над селом повис тяжелый запах коньяка и поражения. Добро здесь не жило, оно просто не прошло фейс-контроль.\n\nПОРАЖЕНИЕ. ЗЛО ПОБЕДИЛО.`,
+            section: "КОНЕЦ", icon: <PageIcon name="flame" className="text-red-900 opacity-20" />
+          }
+        }
+      ];
+
+      return (
+        <div className="w-screen h-screen flex flex-col bg-[#050505]">
+          <div className="flex-1 flex items-center justify-center p-4 overflow-hidden">
+            <div 
+              style={{ width: '2400px', height: '1800px', transform: `scale(${scale})`, transformOrigin: 'center center' }} 
+              className="relative flex bg-[#1a0101] border-[25px] border-[#0a0000] rounded-[60px] shadow-[0_80px_150px_rgba(0,0,0,0.9)] flex-shrink-0"
+            >
+              <div className="w-full h-full paper-texture relative flex border-2 border-black/10 overflow-hidden">
+                <div className="absolute left-1/2 top-0 bottom-0 w-[160px] -ml-[80px] bg-gradient-to-r from-transparent via-black/30 to-transparent z-30 pointer-events-none"></div>
+                <div className="absolute left-1/2 top-0 bottom-0 w-[3px] bg-black/40 z-30"></div>
+
+                <AnimatePresence mode="wait">
+                  <motion.div
+                    key={page}
+                    initial={{ opacity: 0 }} animate={{ opacity: 1 }} exit={{ opacity: 0 }}
+                    transition={{ duration: 0.5 }} className="w-full h-full flex"
+                  >
+                    <div className="w-1/2 h-full px-32 py-24 flex flex-col justify-between border-r border-black/5">
+                      <div>
+                        <div className="flex justify-between items-center border-b-[4px] border-stone-300 pb-6 mb-12">
+                          <span className="text-[36px] tracking-[0.4em] uppercase text-stone-400 font-bold italic">{chapters[page].left.section}</span>
+                          <span className="text-[48px] text-stone-300 font-black">{page * 2 + 1}</span>
+                        </div>
+                        <h2 className="text-[100px] font-black text-stone-900 mb-10 leading-none uppercase tracking-tighter border-b-[12px] border-red-900/5 pb-8">{chapters[page].left.title}</h2>
+                        <p className="text-[52px] leading-[1.25] text-stone-800 whitespace-pre-wrap font-bold italic">{chapters[page].left.content}</p>
+                      </div>
+                      <div className="flex justify-end">{chapters[page].left.icon}</div>
+                    </div>
+
+                    <div className="w-1/2 h-full px-32 py-24 flex flex-col justify-between">
+                      <div>
+                        <div className="flex justify-between items-center border-b-[4px] border-stone-300 pb-6 mb-12 flex-row-reverse">
+                          <span className="text-[36px] tracking-[0.4em] uppercase text-stone-400 font-bold italic">{chapters[page].right.section}</span>
+                          <span className="text-[48px] text-stone-300 font-black">{page * 2 + 2}</span>
+                        </div>
+                        <h2 className="text-[100px] font-black text-stone-900 mb-10 leading-none uppercase tracking-tighter border-b-[12px] border-red-900/5 pb-8 text-right">{chapters[page].right.title}</h2>
+                        <p className="text-[52px] leading-[1.25] text-stone-800 whitespace-pre-wrap font-bold italic text-right">{chapters[page].right.content}</p>
+                      </div>
+                      <div className="flex justify-start">{chapters[page].right.icon}</div>
+                    </div>
+                  </motion.div>
+                </AnimatePresence>
+              </div>
+            </div>
+          </div>
+
+          <div className="h-[100px] flex items-center justify-center gap-8 bg-black/60 backdrop-blur-xl border-t border-white/5">
+            <button onClick={() => setPage(p => Math.max(0, p - 1))} disabled={page === 0} className="p-3 bg-white/5 rounded-full text-white hover:bg-white/10 disabled:opacity-0"><NavIcon name="chevron-left" /></button>
+            <div className="text-stone-500 text-[18px] font-bold uppercase tracking-[0.4em]">Стр {page * 2 + 1}-{page * 2 + 2} / 42</div>
+            <button onClick={() => setPage(p => Math.min(chapters.length - 1, p + 1))} disabled={page === chapters.length - 1} className="p-3 bg-white/5 rounded-full text-white hover:bg-white/10 disabled:opacity-0"><NavIcon name="chevron-right" /></button>
+          </div>
+        </div>
+      );
+    };
+
+    const root = ReactDOM.createRoot(document.getElementById('root'));
+    root.render(<App />);
+  </script>
+</body>
+</html>
